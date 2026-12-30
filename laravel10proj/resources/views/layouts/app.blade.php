@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
 
     <meta name="viewport"
@@ -9,28 +11,21 @@
     <title>@yield('title', 'MotoHub Malta')</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
 </head>
-<body>
 
-    <nav class="navbar navbar-dark bg-dark">
-        <div class="container">
-            <a class="navbar-brand fw-bold"
-               href="{{ route('home') }}">
-                MOTO<span class="text-danger">HUB</span>
-            </a>
-        </div>
-    </nav>
+<body class="d-flex flex-column min-vh-100">
 
-    <main>
+    <x-navbar />
+
+    <main class="flex-grow-1">
+
         @yield('content')
+
     </main>
 
-    <footer class="bg-dark text-white text-center py-4">
-        <p class="mb-0">
-            &copy; {{ date('Y') }} MotoHub Malta.
-            All rights reserved.
-        </p>
-    </footer>
+    <x-footer />
 
 </body>
+
 </html>
