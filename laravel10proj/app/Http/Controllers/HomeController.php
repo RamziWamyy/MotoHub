@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\DemoMotorcycles;
+
 class HomeController extends Controller
 {
     public function index()
@@ -13,29 +15,8 @@ class HomeController extends Controller
             'Cruiser'
         ];
 
-        $featuredMotorcycles = [
-            [
-                'name' => 'Honda CBR500R',
-                'category' => 'Sport',
-                'engine_cc' => 471,
-                'price' => 7490,
-                'stock' => 3
-            ],
-            [
-                'name' => 'Aprilia RS 457',
-                'category' => 'Sport',
-                'engine_cc' => 457,
-                'price' => 6990,
-                'stock' => 2
-            ],
-            [
-                'name' => 'Yamaha MT-07',
-                'category' => 'Naked',
-                'engine_cc' => 689,
-                'price' => 7990,
-                'stock' => 0
-            ]
-        ];
+        $featuredMotorcycles = collect(DemoMotorcycles::all())
+            ->where('featured', true);
 
         return view('home', compact(
             'categories',

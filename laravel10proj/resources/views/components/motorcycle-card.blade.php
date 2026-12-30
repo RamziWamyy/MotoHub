@@ -2,13 +2,34 @@
 
 <div class="card h-100 shadow-sm border-0">
 
-    <div class="card-body p-4">
+    @if($motorcycle['image'])
 
-        <span class="badge bg-dark mb-3">
-            {{ $motorcycle['category'] }}
-        </span>
+        <img src="{{ asset($motorcycle['image']) }}"
+             class="card-img-top motorcycle-image"
+             alt="{{ $motorcycle['name'] }}">
 
-        <h4 class="card-title fw-bold">
+    @else
+
+        <div class="motorcycle-placeholder bg-light d-flex
+                    align-items-center justify-content-center">
+
+            <span class="text-secondary">Image unavailable</span>
+
+        </div>
+
+    @endif
+
+    <div class="card-body d-flex flex-column p-4">
+
+        <div class="mb-3">
+
+            <span class="badge bg-dark">
+                {{ $motorcycle['category'] }}
+            </span>
+
+        </div>
+
+        <h4 class="fw-bold">
             {{ $motorcycle['name'] }}
         </h4>
 
@@ -20,19 +41,26 @@
             €{{ number_format($motorcycle['price'], 2) }}
         </h5>
 
-        @if($motorcycle['stock'] > 0)
+        <div class="mb-4">
 
-            <span class="badge bg-success">
-                In Stock
-            </span>
+            @if($motorcycle['stock'] > 0)
 
-        @else
+                <span class="badge bg-success">In Stock</span>
 
-            <span class="badge bg-secondary">
-                Out of Stock
-            </span>
+            @else
 
-        @endif
+                <span class="badge bg-secondary">Out of Stock</span>
+
+            @endif
+
+        </div>
+
+        <a href="{{ route('motorcycles.show', $motorcycle['slug']) }}"
+           class="btn btn-outline-dark mt-auto">
+
+            View Details
+
+        </a>
 
     </div>
 
