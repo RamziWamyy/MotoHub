@@ -30,6 +30,17 @@
                 </li>
 
                 <li class="nav-item">
+
+                    <a class="nav-link"
+                    href="{{ route('motorcycles.index') }}">
+
+                        Motorcycles
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
                     <a class="nav-link"
                        href="{{ route('home') }}#categories">
                         Categories

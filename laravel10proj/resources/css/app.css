@@ -1,1 +1,12 @@
 @import 'bootstrap/dist/css/bootstrap.min.css';
+
+.motorcycle-image {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+    background-color: #f8f9fa;
+}
+
+.motorcycle-placeholder {
+    height: 230px;
+}

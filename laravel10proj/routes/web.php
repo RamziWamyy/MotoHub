@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\MotorcycleController;
 
 /*
 |--------------------------------------------------------------------------
@@ -15,3 +16,7 @@ use App\Http\Controllers\HomeController;
 */
 
 Route::get('/',[HomeController::class,'index'])->name('home');
+
+Route::get('/motorcycles', [MotorcycleController::class, 'index'])->name('motorcycles.index');
+
+Route::get('/motorcycles/{slug}', [MotorcycleController::class, 'show'])->name('motorcycles.show');
