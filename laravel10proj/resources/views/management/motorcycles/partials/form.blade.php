@@ -182,6 +182,51 @@
 
     <div class="col-12">
 
+        <label class="form-label fw-bold">
+            Licence Categories
+        </label>
+
+        <input type="hidden"
+            name="licence_selection_present"
+            value="1">
+
+        @php
+            $selectedLicenceIds = old('licence_selection_present')
+                ? (array) old('licence_category_ids', [])
+                : (isset($motorcycle)
+                    ? $motorcycle->licenceCategories->modelKeys()
+                    : []);
+        @endphp
+
+        @foreach($licenceCategories as $licence)
+
+            <div class="form-check">
+
+                <input type="checkbox"
+                    name="licence_category_ids[]"
+                    id="licence_{{ $licence->id }}"
+                    value="{{ $licence->id }}"
+                    class="form-check-input"
+                    @checked(in_array(
+                        $licence->id,
+                        $selectedLicenceIds
+                    ))>
+
+                <label class="form-check-label"
+                    for="licence_{{ $licence->id }}">
+
+                    {{ $licence->code }} - {{ $licence->name }}
+
+                </label>
+
+            </div>
+
+        @endforeach
+
+    </div>
+
+    <div class="col-12">
+
         <input type="hidden" name="is_active" value="0">
 
         <div class="form-check">

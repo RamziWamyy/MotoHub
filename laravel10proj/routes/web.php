@@ -6,6 +6,7 @@ use App\Http\Controllers\MotorcycleController;
 use App\Http\Controllers\Management\DashboardController;
 use App\Http\Controllers\Management\MotorcycleController as ManagementMotorcycleController;
 use App\Http\Controllers\Management\MotorcycleImageController;
+use App\Http\Controllers\Management\MotorcycleLicenceController;
 
 /*
 |--------------------------------------------------------------------------
@@ -35,5 +36,7 @@ if(app()->environment('local')){
             Route::post('motorcycles/{motorcycle}/images',[MotorcycleImageController::class,'store'])->name('motorcycles.images.store');
 
             Route::delete('motorcycles/{motorcycle}/images/{image}',[MotorcycleImageController::class,'destroy'])->name('motorcycles.images.destroy');
+
+            Route::put('motorcycles/{motorcycle}/licences',[MotorcycleLicenceController::class,'update'])->name('motorcycles.licences.update');
         });
 }

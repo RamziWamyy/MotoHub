@@ -10,6 +10,7 @@ use Illuminate\Support\Str;
 use App\Http\Requests\SaveMotorcycleRequest;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\DB;
+use App\Models\LicenceCategory;
 
 
 class MotorcycleController extends Controller
@@ -23,22 +24,26 @@ class MotorcycleController extends Controller
 
     
     public function create()
-    {
-        $manufacturers = Manufacturer::orderBy('name')->get();
+{
+    $manufacturers = Manufacturer::orderBy('name')->get();
 
-        $categories = Category::orderBy('name')->get();
+    $categories = Category::orderBy('name')->get();
 
-        return view('management.motorcycles.create', compact('manufacturers','categories'));
-    }
+    $licenceCategories = LicenceCategory::orderBy('code')->get();
+
+    return view('management.motorcycles.create', compact('manufacturers','categories','licenceCategories'));
+}
 
    
     public function store(SaveMotorcycleRequest $request)
     {
-        $validated = $request->validated();
+       $validated = $request->validated();
 
         $altText = $validated['alt_text'] ?? null;
 
-        unset($validated['image'], $validated['alt_text']);
+        $licenceIds = $validated['licence_category_ids'] ?? [];
+
+        unset($validated['image'], $validated['alt_text'],$validated['licence_category_ids']);
 
         $manufacturer = Manufacturer::findOrFail($validated['manufacturer_id']);
 
@@ -75,10 +80,11 @@ class MotorcycleController extends Controller
         try 
         {
 
-            $motorcycle = DB::transaction(function () use ($validated,$path,$altText) 
+            $motorcycle = DB::transaction(function () use ($validated,$path,$altText,$licenceIds) 
             {
 
                 $motorcycle = Motorcycle::create($validated);
+                $motorcycle->licenceCategories()->sync($licenceIds);
 
                 if ($path) 
                 {
@@ -113,25 +119,41 @@ class MotorcycleController extends Controller
     {
         $motorcycle->load(['manufacturer','category','images','licenceCategories']);
 
-        return view('management.motorcycles.show', compact('motorcycle'));
+        $licenceCategories = LicenceCategory::orderBy('code')->get();
+
+        return view('management.motorcycles.show', compact('motorcycle','licenceCategories'));
     }
 
     
     public function edit(Motorcycle $motorcycle)
-    {
-        $manufacturers = Manufacturer::orderBy('name')->get();
+{
+    $manufacturers = Manufacturer::orderBy('name')->get();
 
-        $categories = Category::orderBy('name')->get();
+    $categories = Category::orderBy('name')->get();
 
-        return view('management.motorcycles.edit', compact('motorcycle','manufacturers','categories'));
-    }
+    $licenceCategories = LicenceCategory::orderBy('code')->get();
+
+    $motorcycle->load('licenceCategories');
+
+    return view('management.motorcycles.edit', compact('motorcycle', 'manufacturers','categories','licenceCategories'));
+}
 
     
-    public function update(SaveMotorcycleRequest  $request, Motorcycle $motorcycle)
+    public function update( SaveMotorcycleRequest $request,Motorcycle $motorcycle)
     {
         $validated = $request->validated();
 
-        $motorcycle->update($validated);
+        $licenceIds = $validated['licence_category_ids'] ?? [];
+
+        unset($validated['licence_category_ids']);
+
+        DB::transaction(function () use ($motorcycle,$validated,$licenceIds) 
+        {
+
+            $motorcycle->update($validated);
+
+            $motorcycle->licenceCategories()->sync($licenceIds);
+        });
 
         return redirect()->route('management.motorcycles.index')->with('success', 'Motorcycle updated successfully.');
     }

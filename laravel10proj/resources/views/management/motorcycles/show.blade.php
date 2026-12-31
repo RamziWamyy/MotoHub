@@ -92,6 +92,59 @@
 
     </div>
 
+    <div class="card shadow-sm border-0 mb-4">
+
+    <div class="card-body">
+
+        <h4 class="fw-bold mb-3">Licence Categories</h4>
+
+        <form method="POST"
+              action="{{ route('management.motorcycles.licences.update', $motorcycle) }}">
+
+            @csrf
+            @method('PUT')
+
+            @foreach($licenceCategories as $licence)
+
+                <div class="form-check mb-2">
+
+                    <input type="checkbox"
+                           name="licence_category_ids[]"
+                           id="licence_{{ $licence->id }}"
+                           value="{{ $licence->id }}"
+                           class="form-check-input"
+                           @checked(in_array(
+                               $licence->id,
+                               (array) old(
+                                   'licence_category_ids',
+                                   $motorcycle->licenceCategories->modelKeys()
+                               )
+                           ))>
+
+                    <label class="form-check-label"
+                           for="licence_{{ $licence->id }}">
+
+                        {{ $licence->code }} - {{ $licence->name }}
+
+                    </label>
+
+                </div>
+
+            @endforeach
+
+            <button type="submit"
+                    class="btn btn-danger mt-3">
+
+                Save Licence Categories
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
     <h3 class="fw-bold mb-3">Motorcycle Images</h3>
 
     <div class="row g-3 mb-4">

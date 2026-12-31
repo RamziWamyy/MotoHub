@@ -34,7 +34,7 @@
         </nav>
 
         <div class="row g-5 mt-3">
-
+            
             <div class="col-lg-7">
 
                 @if($mainImage)

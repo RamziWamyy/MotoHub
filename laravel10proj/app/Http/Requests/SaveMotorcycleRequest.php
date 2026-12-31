@@ -34,6 +34,8 @@ class SaveMotorcycleRequest extends FormRequest
             'stock_quantity' => 'required|integer|min:0|max:10000',
             'is_featured' => 'required|boolean',
             'is_active' => 'required|boolean',
+            'licence_category_ids' => 'nullable|array',
+            'licence_category_ids.*' => 'integer|distinct|exists:licence_categories,id',
         ];
 
         if ($this->routeIs('management.motorcycles.store')) 
