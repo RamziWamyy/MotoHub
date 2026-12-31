@@ -38,7 +38,8 @@
 
                 <div class="col-6 col-lg-3">
 
-                    <div class="card text-center shadow-sm">
+                    <a href="{{ route('motorcycles.index', ['category' => $category->slug]) }}"
+                    class="card text-center shadow-sm text-decoration-none text-dark h-100">
 
                         <div class="card-body py-4">
 
@@ -48,7 +49,7 @@
 
                         </div>
 
-                    </div>
+                    </a>
 
                 </div>
 
