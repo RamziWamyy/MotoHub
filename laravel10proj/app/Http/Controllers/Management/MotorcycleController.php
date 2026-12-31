@@ -89,6 +89,17 @@ class MotorcycleController extends Controller
     
     public function destroy(Motorcycle $motorcycle)
     {
-        
+        if ($motorcycle->enquiries()->exists() || $motorcycle->testRideBookings()->exists()) 
+        {
+            return redirect()->route('management.motorcycles.index')
+                ->with('error',
+                        'This motorcycle cannot be deleted because it has customer enquiries or test ride bookings. 
+                        Consider marking it as inactive instead.');
+        }
+        else
+        {
+            $motorcycle->delete();
+            return redirect()->route('management.motorcycles.index')->with('success', 'Motorcycle deleted successfully.');
+        }
     }
 }

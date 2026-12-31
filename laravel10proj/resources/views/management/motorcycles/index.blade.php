@@ -101,12 +101,34 @@
 
                                 <td>
 
-                                    <a href="{{ route('management.motorcycles.edit', $motorcycle) }}"
-                                    class="btn btn-outline-primary btn-sm">
-                                        Edit
-                                    </a>
+                                    <div class="d-flex gap-2">
 
-                                </td>
+                                        <a href="{{ route('management.motorcycles.edit', $motorcycle) }}"
+                                        class="btn btn-outline-primary btn-sm">
+
+                                            Edit
+
+                                        </a>
+
+                                        <form method="POST"
+                                            action="{{ route('management.motorcycles.destroy', $motorcycle) }}"
+                                            onsubmit="return confirm('Are you sure you want to delete this motorcycle? This action cannot be undone.');">
+
+                                            @csrf
+                                            @method('DELETE')
+
+                                            <button type="submit"
+                                                    class="btn btn-outline-danger btn-sm">
+
+                                                Delete
+
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                            </td>
 
                             </tr>
 
