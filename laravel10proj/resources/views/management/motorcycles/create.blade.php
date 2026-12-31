@@ -31,13 +31,49 @@
         <div class="card-body p-4">
 
             <form method="POST"
-                  action="{{ route('management.motorcycles.store') }}">
+                  action="{{ route('management.motorcycles.store') }}" 
+                  enctype="multipart/form-data">
 
                 @csrf
 
                 @include('management.motorcycles.partials.form')
 
                 <hr class="my-4">
+
+                <h4 class="fw-bold mb-3">Motorcycle Image (Optional)</h4>
+
+                <div class="mb-3">
+
+                    <label for="image" class="form-label">
+                        Motorcycle Photograph
+                    </label>
+
+                    <input type="file"
+                        name="image"
+                        id="image"
+                        class="form-control"
+                        accept="image/jpeg,image/png,image/webp">
+
+                    <div class="form-text">
+                        JPG, PNG or WebP. Maximum 2 MB.
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label for="alt_text" class="form-label">
+                        Image Alternative Text
+                    </label>
+
+                    <input type="text"
+                        name="alt_text"
+                        id="alt_text"
+                        class="form-control"
+                        value="{{ old('alt_text') }}"
+                        maxlength="150">
+
+                </div>
 
                 <button type="submit" class="btn btn-danger">
                     Save Motorcycle

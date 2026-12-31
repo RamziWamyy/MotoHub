@@ -21,7 +21,7 @@ class SaveMotorcycleRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
+        $rules = [
             'manufacturer_id' => 'required|exists:manufacturers,id',
             'category_id' => 'required|exists:categories,id',
             'name' => 'required|string|max:150',
@@ -35,5 +35,14 @@ class SaveMotorcycleRequest extends FormRequest
             'is_featured' => 'required|boolean',
             'is_active' => 'required|boolean',
         ];
+
+        if ($this->routeIs('management.motorcycles.store')) 
+        {
+            $rules['image'] = 'nullable|required_with:alt_text|image|mimes:jpg,jpeg,png,webp|max:2048';
+
+            $rules['alt_text'] = 'nullable|required_with:image|string|max:150';
+        }
+
+        return $rules;
     }
 }

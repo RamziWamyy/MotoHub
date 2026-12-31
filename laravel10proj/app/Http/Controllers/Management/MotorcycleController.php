@@ -9,6 +9,7 @@ use App\Models\Category;
 use Illuminate\Support\Str;
 use App\Http\Requests\SaveMotorcycleRequest;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\DB;
 
 
 class MotorcycleController extends Controller
@@ -31,23 +32,25 @@ class MotorcycleController extends Controller
     }
 
    
-    public function store(SaveMotorcycleRequest  $request)
+    public function store(SaveMotorcycleRequest $request)
     {
         $validated = $request->validated();
+
+        $altText = $validated['alt_text'] ?? null;
+
+        unset($validated['image'], $validated['alt_text']);
 
         $manufacturer = Manufacturer::findOrFail($validated['manufacturer_id']);
 
         $baseSlug = Str::slug(
-                $manufacturer->name . ' ' .
-                $validated['name'] . ' ' .
-                $validated['model_year']
-            );
+            $manufacturer->name . ' ' .
+            $validated['name'] . ' ' .
+            $validated['model_year']
+        );
 
         $slug = $baseSlug;
         $counter = 1;
 
-
-        //Checking if it already exists..
         while (Motorcycle::where('slug', $slug)->exists()) 
         {
             $slug = $baseSlug . '-' . $counter;
@@ -56,9 +59,53 @@ class MotorcycleController extends Controller
 
         $validated['slug'] = $slug;
 
-        Motorcycle::create($validated);
+        $path = null;
 
-        return redirect()->route('management.motorcycles.index')->with('success', 'Motorcycle created successfully.');
+        if ($request->hasFile('image')) 
+        {
+
+            $path = $request->file('image')->store('motorcycle-uploads', 'public');
+
+            if (!$path) 
+            {
+                return back()->withInput()->with('error', 'Image upload failed.');
+            }
+        }
+
+        try 
+        {
+
+            $motorcycle = DB::transaction(function () use ($validated,$path,$altText) 
+            {
+
+                $motorcycle = Motorcycle::create($validated);
+
+                if ($path) 
+                {
+
+                    $motorcycle->images()->create([
+                        'path' => 'storage/' . $path,
+                        'alt_text' => $altText,
+                        'sort_order' => 1,
+                    ]);
+                }
+
+                return $motorcycle;
+            });
+
+        } 
+        catch (\Throwable $exception) 
+        {
+
+            if ($path) 
+            {
+                Storage::disk('public')->delete($path);
+            }
+
+            throw $exception;
+        }
+
+        return redirect()->route('management.motorcycles.show', $motorcycle)->with('success', 'Motorcycle created successfully.');
     }
 
    
