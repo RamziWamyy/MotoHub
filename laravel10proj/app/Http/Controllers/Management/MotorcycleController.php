@@ -7,7 +7,7 @@ use App\Models\Motorcycle;
 use App\Models\Manufacturer;
 use App\Models\Category;
 use Illuminate\Support\Str;
-use Illuminate\Http\Request;
+use App\Http\Requests\SaveMotorcycleRequest;
 
 
 class MotorcycleController extends Controller
@@ -30,22 +30,9 @@ class MotorcycleController extends Controller
     }
 
    
-    public function store(Request $request)
+    public function store(SaveMotorcycleRequest  $request)
     {
-        $validated = $request->validate([
-            'manufacturer_id' => 'required|exists:manufacturers,id',
-            'category_id' => 'required|exists:categories,id',
-            'name' => 'required|string|max:150',
-            'description' => 'required|string|max:5000',
-            'model_year' => 'required|integer|min:1900|max:' . (date('Y') + 1),
-            'price' => 'required|numeric|min:0|max:99999999.99',
-            'engine_cc' => 'required|integer|min:1|max:10000',
-            'power_kw' => 'required|numeric|min:0.01|max:999.99',
-            'weight_kg' => 'required|numeric|min:1|max:999.99',
-            'stock_quantity' => 'required|integer|min:0|max:10000',
-            'is_featured' => 'required|boolean',
-            'is_active' => 'required|boolean',
-        ]);
+        $validated = $request->validated();
 
         $manufacturer = Manufacturer::findOrFail($validated['manufacturer_id']);
 
@@ -82,13 +69,21 @@ class MotorcycleController extends Controller
     
     public function edit(Motorcycle $motorcycle)
     {
-       
+        $manufacturers = Manufacturer::orderBy('name')->get();
+
+        $categories = Category::orderBy('name')->get();
+
+        return view('management.motorcycles.edit', compact('motorcycle','manufacturers','categories'));
     }
 
     
-    public function update(Request $request, Motorcycle $motorcycle)
+    public function update(SaveMotorcycleRequest  $request, Motorcycle $motorcycle)
     {
-        
+        $validated = $request->validated();
+
+        $motorcycle->update($validated);
+
+        return redirect()->route('management.motorcycles.index')->with('success', 'Motorcycle updated successfully.');
     }
 
     

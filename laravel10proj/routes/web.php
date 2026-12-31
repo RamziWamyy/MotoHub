@@ -29,6 +29,6 @@ if(app()->environment('local')){
         ->group(function (){
             Route::get('/',[DashboardController::class,'index'])->name('dashboard');
 
-            Route::resource('motorcycles',ManagementMotorcycleController::class)->only(['index','create','store']);
+            Route::resource('motorcycles',ManagementMotorcycleController::class)->only(['index','create','store','edit','update']);
         });
 }

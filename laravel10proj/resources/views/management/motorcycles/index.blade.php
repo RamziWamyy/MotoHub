@@ -34,6 +34,7 @@
                             <th>Stock</th>
                             <th>Featured</th>
                             <th>Status</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
 
@@ -98,12 +99,21 @@
 
                                 </td>
 
+                                <td>
+
+                                    <a href="{{ route('management.motorcycles.edit', $motorcycle) }}"
+                                    class="btn btn-outline-primary btn-sm">
+                                        Edit
+                                    </a>
+
+                                </td>
+
                             </tr>
 
                         @empty
 
                             <tr>
-                                <td colspan="7" class="text-center">
+                                <td colspan="8" class="text-center">
                                     No motorcycles found.
                                 </td>
                             </tr>
