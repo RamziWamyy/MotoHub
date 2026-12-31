@@ -2,25 +2,33 @@
 
 namespace App\Http\Controllers;
 
-use App\Support\DemoMotorcycles;
+use App\Models\Motorcycle;
 
 class MotorcycleController extends Controller
 {
     public function index()
     {
-        $motorcycles = DemoMotorcycles::all();
+        $motorcycles = Motorcycle::with([
+            'manufacturer',
+            'category',
+            'images'
+        ])->where('is_active', true)
+            ->get();
 
         return view('motorcycles.index', compact('motorcycles'));
     }
 
     public function show(string $slug)
     {
-        $motorcycle = collect(DemoMotorcycles::all())
-            ->firstWhere('slug', $slug);
-
-        if (!$motorcycle) {
-            abort(404);
-        }
+        $motorcycle = Motorcycle::with([
+            'manufacturer',
+            'category',
+            'images',
+            'licenceCategories'
+        ])
+        ->where('slug', $slug)
+        ->where('is_active', true)
+        ->firstOrFail();
 
         return view('motorcycles.show', compact('motorcycle'));
     }
