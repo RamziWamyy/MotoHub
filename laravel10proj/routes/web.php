@@ -5,6 +5,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MotorcycleController;
 use App\Http\Controllers\Management\DashboardController;
 use App\Http\Controllers\Management\MotorcycleController as ManagementMotorcycleController;
+use App\Http\Controllers\Management\MotorcycleImageController;
 
 /*
 |--------------------------------------------------------------------------
@@ -29,6 +30,10 @@ if(app()->environment('local')){
         ->group(function (){
             Route::get('/',[DashboardController::class,'index'])->name('dashboard');
 
-            Route::resource('motorcycles',ManagementMotorcycleController::class)->only(['index','create','store','edit','update','destroy']);
+            Route::resource('motorcycles', ManagementMotorcycleController::class);
+
+            Route::post('motorcycles/{motorcycle}/images',[MotorcycleImageController::class,'store'])->name('motorcycles.images.store');
+
+            Route::delete('motorcycles/{motorcycle}/images/{image}',[MotorcycleImageController::class,'destroy'])->name('motorcycles.images.destroy');
         });
 }

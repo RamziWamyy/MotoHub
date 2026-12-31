@@ -102,7 +102,13 @@
                                 <td>
 
                                     <div class="d-flex gap-2">
+                                        <a href="{{ route('management.motorcycles.show', $motorcycle) }}"
+                                        class="btn btn-outline-dark btn-sm">
 
+                                            Details
+
+                                        </a>
+                                        
                                         <a href="{{ route('management.motorcycles.edit', $motorcycle) }}"
                                         class="btn btn-outline-primary btn-sm">
 

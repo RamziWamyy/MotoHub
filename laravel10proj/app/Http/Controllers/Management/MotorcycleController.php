@@ -8,6 +8,7 @@ use App\Models\Manufacturer;
 use App\Models\Category;
 use Illuminate\Support\Str;
 use App\Http\Requests\SaveMotorcycleRequest;
+use Illuminate\Support\Facades\Storage;
 
 
 class MotorcycleController extends Controller
@@ -63,7 +64,9 @@ class MotorcycleController extends Controller
    
     public function show(Motorcycle $motorcycle)
     {
-       
+        $motorcycle->load(['manufacturer','category','images','licenceCategories']);
+
+        return view('management.motorcycles.show', compact('motorcycle'));
     }
 
     
@@ -87,19 +90,41 @@ class MotorcycleController extends Controller
     }
 
     
-    public function destroy(Motorcycle $motorcycle)
+   public function destroy(Motorcycle $motorcycle)
+{
+    if ($motorcycle->enquiries()->exists() ||$motorcycle->testRideBookings()->exists()) 
     {
-        if ($motorcycle->enquiries()->exists() || $motorcycle->testRideBookings()->exists()) 
+        return redirect()->route('management.motorcycles.index')->with('error',
+                'This motorcycle cannot be deleted because it has customer enquiries or test ride bookings. Consider marking it as inactive instead.');
+    }
+
+    $imagePaths = $motorcycle->images()->pluck('path');
+
+    $motorcycle->delete();
+
+    $cleanupFailed = false;
+
+    foreach ($imagePaths as $path) 
+    {
+
+        if (str_starts_with($path, 'storage/motorcycle-uploads/')) 
         {
-            return redirect()->route('management.motorcycles.index')
-                ->with('error',
-                        'This motorcycle cannot be deleted because it has customer enquiries or test ride bookings. 
-                        Consider marking it as inactive instead.');
-        }
-        else
-        {
-            $motorcycle->delete();
-            return redirect()->route('management.motorcycles.index')->with('success', 'Motorcycle deleted successfully.');
+
+            $deleted = Storage::disk('public')->delete(substr($path, strlen('storage/')));
+
+            if (!$deleted) 
+            {
+                $cleanupFailed = true;
+            }
         }
     }
+
+    if ($cleanupFailed) 
+    {
+
+        return redirect()->route('management.motorcycles.index')->with('error','Motorcycle deleted, but some uploaded image files could not be removed.');
+    }
+
+        return redirect()->route('management.motorcycles.index')->with('success', 'Motorcycle deleted successfully.');
+}
 }
