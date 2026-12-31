@@ -2,25 +2,21 @@
 
 namespace App\Http\Controllers;
 
-use App\Support\DemoMotorcycles;
+use App\Models\Motorcycle;
+use App\Models\Category;
+
 
 class HomeController extends Controller
 {
     public function index()
     {
-        $categories = [
-            'Sport',
-            'Naked',
-            'Adventure',
-            'Cruiser'
-        ];
+        $categories = Category::orderBy('id')->get();
 
-        $featuredMotorcycles = collect(DemoMotorcycles::all())
-            ->where('featured', true);
+        $featuredMotorcycles = Motorcycle::with([
+        'manufacturer','category','images'])->where('is_featured',true)
+                                            ->where('is_active',true)
+                                            ->get();
 
-        return view('home', compact(
-            'categories',
-            'featuredMotorcycles'
-        ));
+        return view('home',compact('categories','featuredMotorcycles'));
     }
 }

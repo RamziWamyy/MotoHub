@@ -1,19 +1,25 @@
 @props(['motorcycle'])
 
+@php
+    $mainImage = $motorcycle->images->first();
+@endphp
+
 <div class="card h-100 shadow-sm border-0">
 
-    @if($motorcycle['image'])
+    @if($mainImage)
 
-        <img src="{{ asset($motorcycle['image']) }}"
+        <img src="{{ asset($mainImage->path) }}"
              class="card-img-top motorcycle-image"
-             alt="{{ $motorcycle['name'] }}">
+             alt="{{ $mainImage->alt_text ?? $motorcycle->name }}">
 
     @else
 
         <div class="motorcycle-placeholder bg-light d-flex
                     align-items-center justify-content-center">
 
-            <span class="text-secondary">Image unavailable</span>
+            <span class="text-secondary">
+                Image unavailable
+            </span>
 
         </div>
 
@@ -24,38 +30,43 @@
         <div class="mb-3">
 
             <span class="badge bg-dark">
-                {{ $motorcycle['category'] }}
+                {{ $motorcycle->category->name }}
             </span>
 
         </div>
 
         <h4 class="fw-bold">
-            {{ $motorcycle['name'] }}
+            {{ $motorcycle->manufacturer->name }}
+            {{ $motorcycle->name }}
         </h4>
 
         <p class="text-secondary">
-            {{ $motorcycle['engine_cc'] }} cc
+            {{ $motorcycle->engine_cc }} cc
         </p>
 
         <h5 class="text-danger fw-bold">
-            €{{ number_format($motorcycle['price'], 2) }}
+            €{{ number_format($motorcycle->price, 2) }}
         </h5>
 
         <div class="mb-4">
 
-            @if($motorcycle['stock'] > 0)
+            @if($motorcycle->stock_quantity > 0)
 
-                <span class="badge bg-success">In Stock</span>
+                <span class="badge bg-success">
+                    In Stock
+                </span>
 
             @else
 
-                <span class="badge bg-secondary">Out of Stock</span>
+                <span class="badge bg-secondary">
+                    Out of Stock
+                </span>
 
             @endif
 
         </div>
 
-        <a href="{{ route('motorcycles.show', $motorcycle['slug']) }}"
+        <a href="{{ route('motorcycles.show', $motorcycle->slug) }}"
            class="btn btn-outline-dark mt-auto">
 
             View Details

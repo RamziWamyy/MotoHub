@@ -43,7 +43,7 @@
                         <div class="card-body py-4">
 
                             <h5 class="mb-0">
-                                {{ $category }}
+                                {{ $category->name }}
                             </h5>
 
                         </div>
