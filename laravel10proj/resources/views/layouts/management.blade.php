@@ -31,6 +31,14 @@
 
         </a>
 
+        <a href="{{ route('management.manufacturers.index') }}"
+            class="nav-link text-white
+            {{ request()->routeIs('management.manufacturers.*') ? 'active bg-danger' : '' }}">
+
+                Manufacturers
+
+        </a>
+
     </nav>
 
     <div class="container-fluid">

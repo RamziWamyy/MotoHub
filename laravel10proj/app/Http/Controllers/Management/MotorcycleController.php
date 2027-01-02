@@ -24,15 +24,15 @@ class MotorcycleController extends Controller
 
     
     public function create()
-{
-    $manufacturers = Manufacturer::orderBy('name')->get();
+    {
+        $manufacturers = Manufacturer::orderBy('name')->get();
 
-    $categories = Category::orderBy('name')->get();
+        $categories = Category::orderBy('name')->get();
 
-    $licenceCategories = LicenceCategory::orderBy('code')->get();
+        $licenceCategories = LicenceCategory::orderBy('code')->get();
 
-    return view('management.motorcycles.create', compact('manufacturers','categories','licenceCategories'));
-}
+        return view('management.motorcycles.create', compact('manufacturers','categories','licenceCategories'));
+    }
 
    
     public function store(SaveMotorcycleRequest $request)
