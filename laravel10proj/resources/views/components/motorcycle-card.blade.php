@@ -73,6 +73,12 @@
 
         </a>
 
+        <div class="mt-2">
+
+            @include('motorcycles.partials.compare-button')
+
+        </div>
+
     </div>
 
 </div>
