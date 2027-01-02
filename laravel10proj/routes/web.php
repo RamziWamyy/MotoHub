@@ -8,6 +8,7 @@ use App\Http\Controllers\Management\MotorcycleController as ManagementMotorcycle
 use App\Http\Controllers\Management\MotorcycleImageController;
 use App\Http\Controllers\Management\MotorcycleLicenceController;
 use App\Http\Controllers\Management\ManufacturerController;
+use App\Http\Controllers\Management\CategoryController;
 
 /*
 |--------------------------------------------------------------------------
@@ -41,5 +42,7 @@ if(app()->environment('local')){
             Route::put('motorcycles/{motorcycle}/licences',[MotorcycleLicenceController::class,'update'])->name('motorcycles.licences.update');
 
             Route::resource('manufacturers',ManufacturerController::class)->except(['show']);
+            
+            Route::resource('categories', CategoryController::class)->except(['show']);
         });
 }

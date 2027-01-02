@@ -30,15 +30,6 @@
             View Website
 
         </a>
-
-        <a href="{{ route('management.manufacturers.index') }}"
-            class="nav-link text-white
-            {{ request()->routeIs('management.manufacturers.*') ? 'active bg-danger' : '' }}">
-
-                Manufacturers
-
-        </a>
-
     </nav>
 
     <div class="container-fluid">
@@ -64,6 +55,22 @@
                         Motorcycles
 
                     </a>
+
+                    <a href="{{ route('management.manufacturers.index') }}"
+                        class="nav-link text-white
+                        {{ request()->routeIs('management.manufacturers.*') ? 'active bg-danger' : '' }}">
+
+                            Manufacturers
+
+                    </a>
+
+                    <a href="{{ route('management.categories.index') }}"
+                        class="nav-link text-white
+                        {{ request()->routeIs('management.categories.*') ? 'active bg-danger' : '' }}">
+
+                            Categories
+                    </a>
+
 
                 </div>
 
