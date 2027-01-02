@@ -13,6 +13,8 @@ class Enquiry extends Model
 
     protected $fillable = ['motorcycle_id','customer_name','email','phone','message','status'];
 
+    public const STATUSES = ['Pending','Contacted','Closed'];
+
     public function motorcycle(): BelongsTo
     {
         return $this->belongsTo(Motorcycle::class);
