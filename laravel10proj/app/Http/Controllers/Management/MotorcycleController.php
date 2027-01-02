@@ -53,6 +53,13 @@ class MotorcycleController extends Controller
             $validated['model_year']
         );
 
+        $baseSlug = rtrim( Str::limit($baseSlug, 180, ''), '-');
+
+        if ($baseSlug === '') 
+        {
+            $baseSlug = 'motorcycle';
+        }
+
         $slug = $baseSlug;
         $counter = 1;
 
