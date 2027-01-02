@@ -3,6 +3,12 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MotorcycleController;
+use App\Http\Controllers\Management\DashboardController;
+use App\Http\Controllers\Management\MotorcycleController as ManagementMotorcycleController;
+use App\Http\Controllers\Management\MotorcycleImageController;
+use App\Http\Controllers\Management\MotorcycleLicenceController;
+use App\Http\Controllers\Management\ManufacturerController;
+use App\Http\Controllers\Management\CategoryController;
 
 /*
 |--------------------------------------------------------------------------
@@ -20,3 +26,23 @@ Route::get('/',[HomeController::class,'index'])->name('home');
 Route::get('/motorcycles', [MotorcycleController::class, 'index'])->name('motorcycles.index');
 
 Route::get('/motorcycles/{slug}', [MotorcycleController::class, 'show'])->name('motorcycles.show');
+
+if(app()->environment('local')){
+    Route::prefix('management')
+        ->name('management.')
+        ->group(function (){
+            Route::get('/',[DashboardController::class,'index'])->name('dashboard');
+
+            Route::resource('motorcycles', ManagementMotorcycleController::class);
+
+            Route::post('motorcycles/{motorcycle}/images',[MotorcycleImageController::class,'store'])->name('motorcycles.images.store');
+
+            Route::delete('motorcycles/{motorcycle}/images/{image}',[MotorcycleImageController::class,'destroy'])->name('motorcycles.images.destroy');
+
+            Route::put('motorcycles/{motorcycle}/licences',[MotorcycleLicenceController::class,'update'])->name('motorcycles.licences.update');
+
+            Route::resource('manufacturers',ManufacturerController::class)->except(['show']);
+            
+            Route::resource('categories', CategoryController::class)->except(['show']);
+        });
+}
