@@ -9,6 +9,8 @@ use App\Http\Controllers\Management\MotorcycleImageController;
 use App\Http\Controllers\Management\MotorcycleLicenceController;
 use App\Http\Controllers\Management\ManufacturerController;
 use App\Http\Controllers\Management\CategoryController;
+use App\Http\Controllers\EnquiryController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -27,6 +29,8 @@ Route::get('/motorcycles', [MotorcycleController::class, 'index'])->name('motorc
 
 Route::get('/motorcycles/{slug}', [MotorcycleController::class, 'show'])->name('motorcycles.show');
 
+Route::post('/motorcycles/{slug}/enquiries', [EnquiryController::class, 'store'])->name('motorcycles.enquiries.store')->middleware('throttle:5,1');
+
 if(app()->environment('local')){
     Route::prefix('management')
         ->name('management.')
@@ -42,7 +46,7 @@ if(app()->environment('local')){
             Route::put('motorcycles/{motorcycle}/licences',[MotorcycleLicenceController::class,'update'])->name('motorcycles.licences.update');
 
             Route::resource('manufacturers',ManufacturerController::class)->except(['show']);
-            
+
             Route::resource('categories', CategoryController::class)->except(['show']);
         });
 }
