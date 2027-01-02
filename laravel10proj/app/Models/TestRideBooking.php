@@ -17,6 +17,8 @@ class TestRideBooking extends Model
         'requested_at' => 'datetime'
     ];
 
+    public const STATUSES = [ 'Pending','Confirmed', 'Completed','Cancelled'];
+
     public function motorcycle(): BelongsTo
     {
         return $this->belongsTo(Motorcycle::class);

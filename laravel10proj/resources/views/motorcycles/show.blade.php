@@ -172,6 +172,8 @@
                 </table>
 
                 @include('motorcycles.partials.enquiry-form')
+                
+                @include('motorcycles.partials.booking-form')
 
                 <a href="{{ route('motorcycles.index') }}"
                    class="btn btn-outline-dark">

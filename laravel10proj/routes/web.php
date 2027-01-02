@@ -11,7 +11,7 @@ use App\Http\Controllers\Management\ManufacturerController;
 use App\Http\Controllers\Management\CategoryController;
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\Management\EnquiryController as ManagementEnquiryController;
-
+use App\Http\Controllers\TestRideBookingController;
 
 /*
 |--------------------------------------------------------------------------
@@ -31,6 +31,8 @@ Route::get('/motorcycles', [MotorcycleController::class, 'index'])->name('motorc
 Route::get('/motorcycles/{slug}', [MotorcycleController::class, 'show'])->name('motorcycles.show');
 
 Route::post('/motorcycles/{slug}/enquiries', [EnquiryController::class, 'store'])->name('motorcycles.enquiries.store')->middleware('throttle:5,1');
+
+Route::post( '/motorcycles/{slug}/test-ride-bookings', [TestRideBookingController::class, 'store'])->name('motorcycles.test-ride-bookings.store')->middleware('throttle:5,1');
 
 if(app()->environment('local')){
     Route::prefix('management')
