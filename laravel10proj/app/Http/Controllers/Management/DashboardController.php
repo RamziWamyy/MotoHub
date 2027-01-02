@@ -8,6 +8,7 @@ use App\Models\Motorcycle;
 use App\Models\Manufacturer;
 use App\Models\Category;
 use App\Models\Enquiry;
+use App\Models\TestRideBooking;
 
 class DashboardController extends Controller
 {
@@ -25,6 +26,10 @@ class DashboardController extends Controller
 
         $totalEnquiries = Enquiry::count();
 
-        return view('management.dashboard', compact('totalMotorcycles','totalManufacturers','totalCategories','outOfStockMotorcycles','activeMotorcycles','totalEnquiries'));
+        $totalBookings = TestRideBooking::count();
+
+        $pendingBookings = TestRideBooking::where('status', 'Pending')->count();
+
+        return view('management.dashboard', compact('totalMotorcycles','totalManufacturers','totalCategories','outOfStockMotorcycles','activeMotorcycles','totalEnquiries','totalBookings','pendingBookings'));
     }
 }

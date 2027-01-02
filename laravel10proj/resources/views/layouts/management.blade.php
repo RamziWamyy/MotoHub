@@ -79,6 +79,13 @@
 
                     </a>
 
+                    <a href="{{ route('management.test-ride-bookings.index') }}"
+                            class="nav-link text-white
+                            {{ request()->routeIs('management.test-ride-bookings.*') ? 'active bg-danger' : '' }}">
+
+                                Test Ride Bookings
+                    </a>
+
                 </div>
 
             </aside>

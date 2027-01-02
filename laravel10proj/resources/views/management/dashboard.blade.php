@@ -104,6 +104,46 @@
 
         </div>
 
+        <div class="col-md-6 col-xl-4">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body">
+
+                    <h6 class="text-muted">
+                        Total Test Ride Bookings
+                    </h6>
+
+                    <h2 class="fw-bold">
+                        {{ $totalBookings }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    <div class="col-md-6 col-xl-4">
+
+        <div class="card shadow-sm border-0 h-100">
+
+            <div class="card-body">
+
+                <h6 class="text-muted">
+                    Pending Test Ride Bookings
+                </h6>
+
+                <h2 class="fw-bold text-warning">
+                    {{ $pendingBookings }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
     </div>
 
 @endsection
