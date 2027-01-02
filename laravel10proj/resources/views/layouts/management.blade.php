@@ -71,6 +71,13 @@
                             Categories
                     </a>
 
+                    <a href="{{ route('management.enquiries.index') }}"
+                        class="nav-link text-white
+                        {{ request()->routeIs('management.enquiries.*') ? 'active bg-danger' : '' }}">
+
+                            Customer Enquiries
+
+                    </a>
 
                 </div>
 

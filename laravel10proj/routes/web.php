@@ -10,6 +10,7 @@ use App\Http\Controllers\Management\MotorcycleLicenceController;
 use App\Http\Controllers\Management\ManufacturerController;
 use App\Http\Controllers\Management\CategoryController;
 use App\Http\Controllers\EnquiryController;
+use App\Http\Controllers\Management\EnquiryController as ManagementEnquiryController;
 
 
 /*
@@ -48,5 +49,9 @@ if(app()->environment('local')){
             Route::resource('manufacturers',ManufacturerController::class)->except(['show']);
 
             Route::resource('categories', CategoryController::class)->except(['show']);
+
+            Route::resource('enquiries', ManagementEnquiryController::class)->only(['index', 'show']);
+
+            Route::patch( 'enquiries/{enquiry}/status',[ManagementEnquiryController::class, 'updateStatus'])->name('enquiries.status.update');
         });
 }
