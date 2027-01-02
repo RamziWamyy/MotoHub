@@ -12,6 +12,7 @@ use App\Http\Controllers\Management\CategoryController;
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\Management\EnquiryController as ManagementEnquiryController;
 use App\Http\Controllers\TestRideBookingController;
+use App\Http\Controllers\Management\TestRideBookingController as ManagementTestRideBookingController;
 
 /*
 |--------------------------------------------------------------------------
@@ -37,7 +38,8 @@ Route::post( '/motorcycles/{slug}/test-ride-bookings', [TestRideBookingControlle
 if(app()->environment('local')){
     Route::prefix('management')
         ->name('management.')
-        ->group(function (){
+        ->group(function ()
+        {
             Route::get('/',[DashboardController::class,'index'])->name('dashboard');
 
             Route::resource('motorcycles', ManagementMotorcycleController::class);
@@ -55,5 +57,9 @@ if(app()->environment('local')){
             Route::resource('enquiries', ManagementEnquiryController::class)->only(['index', 'show']);
 
             Route::patch( 'enquiries/{enquiry}/status',[ManagementEnquiryController::class, 'updateStatus'])->name('enquiries.status.update');
+
+            Route::resource('test-ride-bookings',ManagementTestRideBookingController::class)->parameters(['test-ride-bookings' => 'booking'])->only(['index', 'show']);
+
+            Route::patch( 'test-ride-bookings/{booking}/status', [ManagementTestRideBookingController::class, 'updateStatus'])->name('test-ride-bookings.status.update');
         });
 }
