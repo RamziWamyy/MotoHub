@@ -54,6 +54,37 @@
                     </a>
                 </li>
 
+                <li class="nav-item">
+
+                <a class="nav-link" href="{{ route('comparison.index') }}">
+
+                    Compare
+
+                    <span class="badge bg-danger">
+                        {{ count(session('comparison_ids', [])) }}
+                    </span>
+
+                </a>
+
+                
+
+            </li>
+
+            @if(Route::has('management.dashboard'))
+
+                <li class="nav-item">
+
+                    <a href="{{ route('management.dashboard') }}"
+                    class="btn btn-outline-light btn-sm ms-lg-2">
+
+                        Management
+
+                    </a>
+
+                </li>
+
+            @endif
+
             </ul>
 
         </div>

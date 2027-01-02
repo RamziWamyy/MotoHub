@@ -13,6 +13,7 @@ use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\Management\EnquiryController as ManagementEnquiryController;
 use App\Http\Controllers\TestRideBookingController;
 use App\Http\Controllers\Management\TestRideBookingController as ManagementTestRideBookingController;
+use App\Http\Controllers\MotorcycleComparisonController;
 
 /*
 |--------------------------------------------------------------------------
@@ -34,6 +35,15 @@ Route::get('/motorcycles/{slug}', [MotorcycleController::class, 'show'])->name('
 Route::post('/motorcycles/{slug}/enquiries', [EnquiryController::class, 'store'])->name('motorcycles.enquiries.store')->middleware('throttle:5,1');
 
 Route::post( '/motorcycles/{slug}/test-ride-bookings', [TestRideBookingController::class, 'store'])->name('motorcycles.test-ride-bookings.store')->middleware('throttle:5,1');
+
+
+Route::get( '/compare-motorcycles',[MotorcycleComparisonController::class, 'index'])->name('comparison.index');
+
+Route::post('/compare-motorcycles/{motorcycle:slug}',[MotorcycleComparisonController::class, 'store'])->name('comparison.store');
+
+Route::delete( '/compare-motorcycles/{id}', [MotorcycleComparisonController::class, 'destroy'])->whereNumber('id')->name('comparison.destroy');
+
+Route::delete('/compare-motorcycles',[MotorcycleComparisonController::class, 'clear'])->name('comparison.clear');
 
 if(app()->environment('local')){
     Route::prefix('management')

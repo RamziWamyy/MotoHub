@@ -19,6 +19,33 @@
     <x-navbar />
 
     <main class="flex-grow-1">
+        @if(session('comparison_success'))
+
+            <div class="container mt-3">
+
+                <div class="alert alert-success">
+
+                    {{ session('comparison_success') }}
+
+                </div>
+
+            </div>
+
+        @endif
+
+        @if(session('comparison_error'))
+
+            <div class="container mt-3">
+
+                <div class="alert alert-danger">
+
+                    {{ session('comparison_error') }}
+
+                </div>
+
+            </div>
+
+        @endif
 
         @yield('content')
 
